@@ -1,7 +1,6 @@
 # Web-site-traffic-ananlysis
 SourceSource
 Website Traffic Analysis
--------------------------
 Analyzes website traffic data and produces summary stats + charts.
 
 USAGE:
@@ -26,9 +25,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
-# ---------------------------------------------------------------------------
-# 1. LOAD DATA
-# ---------------------------------------------------------------------------
+# 1. LOAD 
 def load_data(path=None):
     if path:
         df = pd.read_csv(path)
@@ -65,9 +62,7 @@ def generate_sample_data(days=60):
     return pd.DataFrame(rows)
 
 
-# ---------------------------------------------------------------------------
 # 2. ANALYSIS
-# ---------------------------------------------------------------------------
 def summarize(df):
     total_visitors = df["visitors"].sum()
     total_pageviews = df["pageviews"].sum()
@@ -100,9 +95,7 @@ def summarize(df):
     return top_pages, top_sources
 
 
-# ---------------------------------------------------------------------------
 # 3. VISUALIZATIONS
-# ---------------------------------------------------------------------------
 def plot_charts(df, top_pages, top_sources, output_path="traffic_report.png"):
     daily = df.groupby("date")[["visitors", "pageviews"]].sum()
 
@@ -140,9 +133,7 @@ def plot_charts(df, top_pages, top_sources, output_path="traffic_report.png"):
     plt.show()
 
 
-# ---------------------------------------------------------------------------
 # MAIN
-# ---------------------------------------------------------------------------
 if __name__ == "__main__":
     csv_path = sys.argv[1] if len(sys.argv) > 1 else None
     if csv_path is None:
